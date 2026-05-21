@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sampling Strategy</title>
+</head>
+<body>
+    <h1>Sampling Strategy</h1>
+    <form method="POST" action="/strag_echan/ajouter">
+        <label for="name">Strategy Name:</label>
+        <input type="text" name="name" required>
+        
+        <div id="ranges-container">
+            <div class="range-group">
+                <input type="text" name="plage1" placeholder="min,max,echan" required>
+            </div>
+            <div class="range-group">
+                <input type="text" name="plage2" placeholder="min,max,echan" required>
+            </div>
+        </div>
+        
+        <button type="button" onclick="addRange()">Add Range</button>
+        <br>
+        <br>
+        
+        <button type="submit">Submit</button>
+    </form>
+    
+    <script>
+        function addRange() {
+            var container = document.getElementById('ranges-container');
+            var rangeGroup = document.createElement('div');
+            rangeGroup.classList.add('range-group');
+            
+            var input = document.createElement('input');
+            input.type = 'text';
+            input.name = 'plage' + (container.childElementCount + 1);
+            input.placeholder = 'plage ' + (container.childElementCount + 1) + ' min, max,echan';
+            input.required = true;
+            
+            rangeGroup.appendChild(input);
+            container.appendChild(rangeGroup);
+        }
+    </script>
+</body>
+</html

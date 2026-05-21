@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modifier de stragie de mot de passe</title>
+</head>
+<body>
+    <h1>Modifier les informations d'un utilisateur</h1>
+    <form method="POST" action="/strag_mdp/modifier/{{strag_mdp.idsmdp}}">
+        <label for="libele">Libelé:</label>
+        <input type="text" id="libele" name="libele" value="{{strag_mdp.libele}}" required><br>
+
+        <label for="lifetime">Durée de vie:</label>
+        <input type="number" id="lifetime" name="lifetime" value="{{strag_mdp.lifetime}}" required><br>
+
+        <label for="complexite">Complexité:</label>
+        <input type="text" id="complexite" name="complexite" value="{{strag_mdp.complexite}}" required><br>
+
+        <label for="length">Longueur:</label>
+        <input type="number" id="length" name="length" value="{{strag_mdp.length}}" required><br>
+
+        <label for="histo_mdp">Historique de mot de passe:</label>
+        <input type="number" id="histo_mdp" name="histo_mdp" value="{{strag_mdp.histo_mdp}}" required><br>
+
+        <label for="nb_tentative">Nombre de tentaive:</label>
+        <input type="number" id="nb_tentative" name="nb_tentative" value="{{strag_mdp.nb_tentative}}" required><br>
+
+        <label for="expirable">Expirable:</label>
+        <select name="expirable">
+            <option value="true"  {% if strag_mdp.expirable %}selected{% endif %}>True</option>
+            <option value="false" {% if not strag_mdp.expirable %}selected{% endif %}>False</option>
+          </select>
+
+        <input type="reset" value="Annuler" onclick="history.back()">
+        <input type="submit" value="Enregistrer">
+    </form>
+</body>
+</html>

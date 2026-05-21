@@ -1,0 +1,8 @@
+flask_session
+migrations
+projet_flask_react2
+_pycache_
+Dockerfile
+.git
+.gitignore
+.dockerignore

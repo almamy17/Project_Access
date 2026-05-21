@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Chargement de fichier Excel</title>
+</head>
+<body>
+    <h1>Chargement de fichier Excel</h1>
+   
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <label for="couche"></label>
+        <select name="couche">
+            <option value="1"  selected>APP</option>
+            <option value="2" >BD</option>
+            <option value="3" >OS</option>
+        </select>
+        <input type="file" name="file"  accept=".xlsx, .xls">
+        <input type="submit" name="action" value="Charger">
+            
+            <h1>{{test_succes}} - {{filename}}</h1>
+            {% if message %}
+                <p>{message} </p>
+            {% endif %}
+            {% if test_succes=="Succès" %}
+        <!-- Feuilles -->
+        {% for i in feuilles_utiles[couche] %}
+            <label for="{{ i }}">{{ i }}</label>
+            <select name="{{ i }}">
+                {% for j in feuilles_excel %}
+                        <option value="{{ j }}" {% for k in auto_sheet %} {% if k[0]==i and k[1]==j %}selected{% endif %} {% endfor %}>{{ j }}</option>
+                {% endfor %}
+            </select><br>
+        {% endfor %}
+        <input type="submit" name="action" value="Enregistrer1">
+
+        <!-- Colonnes -->
+        {% for i in auto_sheet_prime1[1] %}
+        <label for="{{ i }}">{{ i }}</label>
+        <select name="{{ i }}">
+            {% for j in feuilles_excel %}
+                    <option value="{{ j }}" {% for k in auto_sheet %} {% if k[0]==i and k[1]==j %}selected{% endif %} {% endfor %}>{{ j }}</option>                
+            {% endfor %}
+        </select><br>
+        <input type="submit" name="action" value="Enregistrer2">
+     {% endfor %}
+    </form>
+    {% endif %}
+   
+</body>
+</html>

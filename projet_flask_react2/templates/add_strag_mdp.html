@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajouter de stragie de mot de passe</title>
+</head>
+<body>
+    <h1>Ajouter les informations d'un utilisateur</h1>
+    <form method="POST" action="/strag_mdp/ajouter">
+        <label for="libele">Libelé:</label>
+        <input type="text" id="libele" name="libele" value="" required><br>
+
+        <label for="lifetime">Durée de vie:</label>
+        <input type="number" id="lifetime" name="lifetime" value="" required><br>
+
+        <label for="complexite">Complexité:</label>
+        <input type="text" id="complexite" name="complexite" value="" required><br>
+
+        <label for="length">Longueur:</label>
+        <input type="number" id="length" name="length" value="" required><br>
+
+        <label for="histo_mdp">Historique de mot de passe:</label>
+        <input type="number" id="histo_mdp" name="histo_mdp" value="" required><br>
+
+        <label for="nb_tentative">Nombre de tentaive:</label>
+        <input type="number" id="nb_tentative" name="nb_tentative" value="" required><br>
+
+        <label for="expirable">Expirable:</label>
+        <select name="expirable">
+            <option value="true">True</option>
+            <option value="false">False</option>
+          </select>
+          
+        
+        <input type="reset" value="Annuler" onclick="history.back()">
+        <input type="submit" value="Enregistrer">
+    </form>
+</body>
+</html>

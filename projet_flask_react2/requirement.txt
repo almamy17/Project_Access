@@ -1,0 +1,17 @@
+flask
+pandas
+SQLAlchemy
+openpyxl
+slugify
+Flask-Migrate 
+flask-sessions
+flask_login
+python-dotenv
+psycopg2-binary
+Levenshtein
+fuzzywuzzy
+itsdangerous
+werkzeug
+flask_jwt_extended
+flask_cors
+flask_mail

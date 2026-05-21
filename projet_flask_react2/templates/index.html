@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Chargement de fichier Excel</title>
+</head>
+<body>
+    <h1>Chargement de fichier Excel</h1>
+    <form action="/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="fichier" accept=".xlsx, .xls">
+        <br><br>
+        {% for feuille_predefinie in feuilles_predefinies %}
+            <label>{{ feuille_predefinie }}</label>
+            <select name="{{ feuille_predefinie }}">
+                <option value="">Sélectionner une feuille</option>
+                {% for feuille_excel in feuilles_excel %}
+                    <option value="{{ feuille_excel }}">{{ feuille_excel }}</option>
+                {% endfor %}
+            </select>
+            <br><br>
+        {% endfor %}
+        <input type="submit" value="Charger">
+    </form>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+</body>
+</html>

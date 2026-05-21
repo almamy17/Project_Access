@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des Stratégie de mot de passe</title>
+</head>
+<body>
+    <h1>Liste des Stratégie de mot de passe</h1>
+    <button onclick="window.location.href='/strag_mdp/ajouter'" class="btn">Ajouter</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ID Administrateur</th>
+                <th>Libelé</th>
+                <th>Longueur</th>
+                <th>Complexité</th>
+                <th>Durée de vie</th>
+                <th>Historique de MDP</th>
+                <th>Nombre de tentative</th>
+                <th>Expirable</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for strag_mdp in strag_mdps %}
+                <tr>
+                    <td>{{ strag_mdp.idsmdp }}</td>
+                    <td>{{ strag_mdp.idadmin }}</td>
+                    <td>{{ strag_mdp.libele }}</td>
+                    <td>{{ strag_mdp.length }}</td>
+                    <td>{{ strag_mdp.complexite }}</td>
+                    <td>{{ strag_mdp.lifetime }}</td>
+                    <td>{{ strag_mdp.histo_mdp }}</td>
+                    <td>{{ strag_mdp.nb_tentative }}</td>
+                    <td>{{ strag_mdp.expirable }}</td>
+                    <td>
+                        <a href="/strag_mdp/modifier/{{ strag_mdp.idsmdp }}">Modifier</a>
+                        <form action="/strag_mdp/supprimer/{{ strag_mdp.idsmdp }}" method="POST" style="display:inline">
+                            <input type="submit" value="Supprimer">
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

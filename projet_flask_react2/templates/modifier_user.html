@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modifier les informations d'un utilisateur</title>
+</head>
+<body>
+    <h1>Modifier les informations d'un utilisateur</h1>
+    <form method="POST" action="/user/modifier/{{utilisateur.iduser}}">
+        <label for="nom">Nom:</label>
+        <input type="text" id="nom" name="nom" value="{{ utilisateur.nom }}" required><br>
+
+        <label for="prenom">Prenom:</label>
+        <input type="text" id="prenom" name="prenom" value="{{ utilisateur.prenom }}" required><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ utilisateur.email }}" required><br>
+
+        <label for="telephone">Téléphone:</label>
+        <input type="text" id="telephone" name="telephone" value="{{ utilisateur.telephone }}" required><br>
+
+        <label for="departement">Département:</label>
+        <input type="text" id="departement" name="departement" value="{{ utilisateur.departement }}" required><br>
+
+        <label for="role">Rôle:</label>
+        <input type="text" id="role" name="role" value="{{ utilisateur.role }}" required><br>
+        
+        <input type="button" value="Annuler" onclick="history.back()">
+        <input type="submit" value="Enregistrer">
+    </form>
+</body>
+</html>

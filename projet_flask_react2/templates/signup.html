@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enregistrement</title>
+</head>
+<body>
+    <h1>Enregistrement d'un nouvel utilisateur</h1>
+    {% if message %}
+    <p>{{ message }}</p>
+    {% endif %}
+    <form method="POST" action="/signup">
+        <label for="nom">Nom:</label>
+        <input type="text" id="nom" name="nom" required>
+        <label for="prenom">Prenom:</label>
+        <input type="text" id="prenom" name="prenom" required><br><br>
+        <label for="email">email:</label>
+        <input type="email" id="email" name="email" required>
+        <label for="telephone">téléphone:</label>
+        <input type="text" id="telephone" name="telephone" ><br><br>
+        <label for="departement">Departement:</label>
+        <input type="text" id="departement" name="departement" >
+        <label for="role">Rôle:</label>
+        <input type="text" id="role" name="role" ><br><br>
+        <input type="submit" value="Sign Up">
+    </form>
+</body>
+</html>

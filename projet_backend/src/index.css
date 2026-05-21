@@ -1,0 +1,15 @@
+@import 'tailwindcss/base'; 
+@import './forms/forms.css';
+
+@tailwind components;
+.ease-in-animation {
+  @apply transition duration-500 ease-in-out;
+}
+
+@tailwind utilities;
+@media (min-width: 1024px) {
+  .btn-menu {
+    display: none;
+    position: relative;
+  }
+}

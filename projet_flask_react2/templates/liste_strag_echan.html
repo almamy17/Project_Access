@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des Stratégie d'échantillonnage</title>
+</head>
+<body>
+    <h1>Liste des Stratégie d'échantillonnage</h1>
+    <button onclick="window.location.href='/strag_echan/ajouter'" class="btn">Ajouter</button>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ID Administrateur</th>
+                <th>Libelé</th>
+                <th>Plages</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            {% for strag_echan in strag_echans %}
+                <tr>
+                    <td>{{ strag_echan.idsechan }}</td>
+                    <td>{{ strag_echan.idadmin }}</td>
+                    <td>{{ strag_echan.libele }}</td>
+                    <td>{{ strag_echan.plages }}</td>
+                   
+                    <td>
+                        <a href="/strag_echan/modifier/{{ strag_echan.idsechan }}">Modifier</a>
+                        <form action="/strag_echan/supprimer/{{ strag_echan.idsechan }}" method="POST" style="display:inline">
+                            <input type="submit" value="Supprimer">
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
